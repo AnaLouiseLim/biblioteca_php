@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cadastro de Leitor</title>
+  <link rel="stylesheet" href="styles.css?v=5">
+
+</head>
+<body  class="index">
+  <main class="container">
+    <form class="form-card" action="processa.php" method="post" autocomplete="on">
+      <h1>Cadastro de Leitor</h1>
+      <p class="subtitle"> <span aria-hidden="true"></span> </p>
+
+      <div class="grid">
+        <!-- 1 -->
+        <div class="form-group span-12">
+          <label for="nome">Nome completo <span class="req">*</span></label>
+          <input type="text" id="nome" name="nome" required minlength="3" autocomplete="name" placeholder="" />
+        </div>
+
+        <!-- 2 -->
+        <div class="form-group span-4">
+          <label for="cpf">CPF <span class="req">*</span></label>
+          <input
+            type="text"
+            id="cpf"
+            name="cpf"
+            required
+            inputmode="numeric"
+            autocomplete="off"
+            placeholder="000.000.000-00"
+            pattern="^\d{3}\.?\d{3}\.?\d{3}-?\d{2}$"
+            title="Digite 11 dígitos (com ou sem pontuação). Ex.: 123.456.789-09"
+          />
+        </div>
+
+        <!-- 3 -->
+        <div class="form-group span-4">
+          <label for="nascimento">Data de nascimento <span class="req">*</span></label>
+          <input type="date" id="nascimento" name="nascimento" required autocomplete="bday" />
+        </div>
+
+        <!-- 3.1 (Novo campo) -->
+        <div class="form-group span-4">
+          <label for="sexo">Sexo <span class="req">*</span></label>
+          <select id="sexo" name="sexo" required>
+            <option value="" disabled selected>Selecione</option>
+            <option value="Feminino">Feminino</option>
+            <option value="Masculino">Masculino</option>
+            <option value="Outro">Outro</option>
+            <option value="Prefiro não informar">Prefiro não informar</option>
+          </select>
+        </div>
+
+        <!-- 4 -->
+        <div class="form-group span-8">
+          <label for="email">E-mail <span class="req">*</span></label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="nome@exemplo.com" />
+        </div>
+
+        <!-- 5 -->
+        <div class="form-group span-4">
+          <label for="telefone">Telefone (DDD + número) <span class="req">*</span></label>
+          <input
+            type="tel"
+            id="telefone"
+            name="telefone"
+            required
+            inputmode="tel"
+            autocomplete="tel"
+            placeholder="(11) 98765-4321"
+            pattern="^\(?\d{2}\)?\s?\d{4,5}-?\d{4}$"
+            title="Use o formato (DD) 9XXXX-XXXX ou (DD) XXXX-XXXX"
+          />
+        </div>
+
+        <!-- 6 -->
+        <div class="form-group span-3">
+          <label for="cep">CEP <span class="req">*</span></label>
+          <input
+            type="text"
+            id="cep"
+            name="cep"
+            required
+            inputmode="numeric"
+            autocomplete="postal-code"
+            placeholder="00000-000"
+            pattern="^\d{5}-?\d{3}$"
+            title="Digite 8 dígitos (com ou sem hífen). Ex.: 12345-678"
+          />
+        </div>
+
+        <!-- 7 -->
+        <div class="form-group span-7">
+          <label for="logradouro">Endereço (logradouro) <span class="req">*</span></label>
+          <input type="text" id="logradouro" name="logradouro" required autocomplete="address-line1" placeholder="Rua, Av., Travessa..." />
+        </div>
+
+        <!-- 8 -->
+        <div class="form-group span-2">
+          <label for="numero">Número <span class="req">*</span></label>
+          <input type="number" id="numero" name="numero" required min="1" step="1" inputmode="numeric" autocomplete="address-line2" placeholder="0" />
+        </div>
+
+        <!-- 9 -->
+        <div class="form-group span-6">
+          <label for="bairro">Bairro <span class="req">*</span></label>
+          <input type="text" id="bairro" name="bairro" required placeholder="Ex.: Centro" />
+        </div>
+
+        <!-- 10 -->
+        <div class="form-group span-4">
+          <label for="cidade">Cidade <span class="req">*</span></label>
+          <input type="text" id="cidade" name="cidade" required autocomplete="address-level2" placeholder="Ex.: São Paulo" />
+        </div>
+
+        <!-- 11 -->
+        <div class="form-group span-2">
+          <label for="uf">UF <span class="req">*</span></label>
+          <select id="uf" name="uf" required autocomplete="address-level1">
+            <option value="" disabled selected>Selecione</option>
+            <option>AC</option><option>AL</option><option>AP</option><option>AM</option>
+            <option>BA</option><option>CE</option><option>DF</option><option>ES</option>
+            <option>GO</option><option>MA</option><option>MT</option><option>MS</option>
+            <option>MG</option><option>PA</option><option>PB</option><option>PR</option>
+            <option>PE</option><option>PI</option><option>RJ</option><option>RN</option>
+            <option>RS</option><option>RO</option><option>RR</option><option>SC</option>
+            <option>SP</option><option>SE</option><option>TO</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="reset" class="btn primary">Limpar</button>
+        <button type="submit" class="btn primary">Salvar cadastro</button>
+      </div>
+    </form>
+  </main>
+</body>
+</html>
